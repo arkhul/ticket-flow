@@ -1,0 +1,62 @@
+# OS / edytory
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Sekrety i lokalna konfiguracja
+.env
+.env.*
+!.env.example
+
+# Zależności i buildy (dla przyszłych projektów)
+node_modules/
+dist/
+build/
+.next/
+coverage/
+*.log
+
+# Lokalne narzędzia AI, konfiguracja agentów i notatki: tylko lokalnie, nie publikujemy
+/.claude/
+/.agents/
+/context/
+CLAUDE.md
+CLAUDE.local.md
+AGENTS.md
+/.10x-cli.json
+/skills-lock.json
+/idea-notes.md
+
+# from spring
+HELP.md
+target/
+.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+
+### STS ###
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+
+### IntelliJ IDEA ###
+.idea
+*.iws
+*.iml
+*.ipr
+
+### NetBeans ###
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+### VS Code ###
