@@ -45,6 +45,9 @@ jobs:
       - name: Check app health
         run: curl -fsS http://localhost:8080/actuator/health
 
+      - name: Check seat browsing endpoint
+        run: curl -fsS http://localhost:8080/api/events/1/seats | grep -q '"availability":"AVAILABLE"'
+
       - name: Show logs on failure
         if: failure()
         run: docker compose logs

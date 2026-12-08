@@ -67,6 +67,23 @@ Compose czyta zmienne tylko z `.env`. Plik `.env.example` jest tylko wzorem i je
 nic nie dają. Przy innym porcie użyj go też w sprawdzeniu, np.
 `curl http://localhost:8081/actuator/health`.
 
+### Przeglądanie miejsc
+
+Baza startuje z dwoma przykładowymi wydarzeniami: `1` (koncert klubowy) i `2` (konferencja).
+Lista miejsc wydarzenia nie wymaga logowania:
+
+```bash
+curl http://localhost:8080/api/events/1/seats
+```
+
+Odpowiedź zawiera dane wydarzenia i listę miejsc. Każde miejsce ma pole `availability`.
+Ta wartość jest tylko orientacyjna: miejsce może zniknąć chwilę po odczycie. Wiążącą odpowiedź
+daje dopiero próba rezerwacji. Nieznane wydarzenie zwraca 404.
+
+Gotowe zapytania (oba wydarzenia i nieznane wydarzenie) są w pliku `http/event-seats.http`.
+W IntelliJ każde z nich uruchamia się jednym kliknięciem (HTTP Client). Przy innym porcie
+(`APP_PORT`) zmień go w adresie.
+
 ### Tryb deweloperski
 
 Aplikacja startuje razem z bazą PostgreSQL w kontenerze (Testcontainers), więc też potrzebny
@@ -87,7 +104,7 @@ Wszystkie testy, łącznie z testami integracyjnymi na prawdziwym PostgreSQL (wy
 ./mvnw verify
 ```
 
-Tylko szybkie testy, bez Dockera (na razie żadnych nie ma):
+Tylko szybkie testy, bez Dockera:
 
 ```bash
 ./mvnw test
