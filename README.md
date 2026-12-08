@@ -1,5 +1,7 @@
 # TicketFlow
 
+[![CI](https://github.com/arkhul/ticket-flow/actions/workflows/ci.yml/badge.svg)](https://github.com/arkhul/ticket-flow/actions/workflows/ci.yml)
+
 System rezerwacji miejsc na małe i średnie wydarzenia: koncerty klubowe, warsztaty,
 konferencje i spektakle. Ma działać poprawnie także wtedy, gdy setki osób jednocześnie
 próbują kupić te same miejsca.
