@@ -1,0 +1,25 @@
+# Git, build output and IDE files
+.git
+.gitignore
+.gitattributes
+target/
+.idea/
+*.iml
+*.iws
+*.ipr
+.vscode/
+
+# Local-only AI tooling, planning docs and notes (never part of the image)
+context/
+.claude/
+.agents/
+CLAUDE.md
+CLAUDE.local.md
+AGENTS.md
+idea-notes.md
+.10x-cli.json
+skills-lock.json
+
+# Secrets and local environment
+.env
+.env.*

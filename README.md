@@ -19,8 +19,56 @@ próbują kupić te same miejsca.
 
 ## Uruchomienie
 
-Do uruchomienia potrzebny jest działający Docker. Aplikacja startuje razem z bazą PostgreSQL
-w kontenerze (Testcontainers). W IntelliJ uruchom klasę `TestTicketFlowApplication`
+Potrzebny jest tylko działający Docker (z Docker Compose). Nie trzeba instalować JDK ani Mavena:
+aplikacja buduje się wewnątrz kontenera.
+
+```bash
+docker compose up
+```
+
+Pierwsze uruchomienie trwa kilka minut, bo Docker pobiera obrazy i buduje aplikację. Kolejne
+starty korzystają z cache i są szybkie. Compose uruchamia pustą bazę PostgreSQL, czeka, aż będzie
+gotowa, a potem startuje aplikację, która sama zakłada schemat bazy (Flyway).
+
+Żeby uruchomić wszystko w tle i poczekać, aż usługi będą zdrowe:
+
+```bash
+docker compose up -d --wait
+```
+
+Sprawdzenie, czy aplikacja działa (odpowiedź powinna zawierać `"status":"UP"`):
+
+```bash
+curl http://localhost:8080/actuator/health
+```
+
+Zatrzymanie (dane w bazie zostają):
+
+```bash
+docker compose down
+```
+
+Zatrzymanie i usunięcie danych z bazy (następny start zaczyna od pustej bazy):
+
+```bash
+docker compose down -v
+```
+
+Jeśli port 8080 jest zajęty, skopiuj przykładowy plik ze zmiennymi:
+
+```bash
+cp .env.example .env
+```
+
+Potem w nowym pliku `.env` zmień `APP_PORT` (np. na `8081`) i uruchom Compose ponownie.
+Compose czyta zmienne tylko z `.env`. Plik `.env.example` jest tylko wzorem i jego zmiany
+nic nie dają. Przy innym porcie użyj go też w sprawdzeniu, np.
+`curl http://localhost:8081/actuator/health`.
+
+### Tryb deweloperski
+
+Aplikacja startuje razem z bazą PostgreSQL w kontenerze (Testcontainers), więc też potrzebny
+jest działający Docker. W IntelliJ uruchom klasę `TestTicketFlowApplication`
 (z `src/test/java`) albo z terminala:
 
 ```bash
