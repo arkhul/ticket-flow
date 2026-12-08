@@ -19,11 +19,25 @@ próbują kupić te same miejsca.
 
 ## Uruchomienie
 
+Do uruchomienia potrzebny jest działający Docker. Aplikacja startuje razem z bazą PostgreSQL
+w kontenerze (Testcontainers). W IntelliJ uruchom klasę `TestTicketFlowApplication`
+(z `src/test/java`) albo z terminala:
+
 ```bash
-./mvnw spring-boot:run
+./mvnw spring-boot:test-run
 ```
 
-Testy:
+Samo `./mvnw spring-boot:run` nie zadziała, bo aplikacja potrzebuje bazy danych.
+
+## Testy
+
+Wszystkie testy, łącznie z testami integracyjnymi na prawdziwym PostgreSQL (wymaga Dockera):
+
+```bash
+./mvnw verify
+```
+
+Tylko szybkie testy, bez Dockera (na razie żadnych nie ma):
 
 ```bash
 ./mvnw test
