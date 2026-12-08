@@ -15,6 +15,7 @@ COPY src/ src/
 RUN --mount=type=cache,target=/root/.m2 ./mvnw -B -DskipTests package
 
 # Runtime stage: slim JRE, non-root user.
+# The compose healthcheck uses curl, which this Ubuntu-based Temurin image ships (Alpine variants do not).
 FROM eclipse-temurin:21-jre-noble
 WORKDIR /app
 
