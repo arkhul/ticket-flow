@@ -16,8 +16,9 @@ próbują kupić te same miejsca.
 ## Stos technologiczny
 
 - Java 21, Spring Boot 4, Maven
-- Docelowo: PostgreSQL i Flyway, RabbitMQ, Keycloak (OAuth2 Resource Server),
-  Testcontainers, Docker Compose, GitHub Actions
+- PostgreSQL, Flyway, Spring Data JPA
+- Testcontainers, Docker Compose, GitHub Actions
+- Docelowo: RabbitMQ, Keycloak (OAuth2 Resource Server)
 
 ## Uruchomienie
 

@@ -46,7 +46,7 @@ jobs:
         run: curl -fsS http://localhost:8080/actuator/health
 
       - name: Check seat browsing endpoint
-        run: curl -fsS http://localhost:8080/api/events/1/seats | grep -q '"availability":"AVAILABLE"'
+        run: curl -fsS http://localhost:8080/api/events/1/seats | jq -e '(.seats | length == 100) and all(.seats[]; .availability == "AVAILABLE")'
 
       - name: Show logs on failure
         if: failure()

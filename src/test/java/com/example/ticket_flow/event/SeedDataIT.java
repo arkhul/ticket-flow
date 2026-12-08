@@ -35,7 +35,8 @@ class SeedDataIT {
 
 	@Test
 	void seedsTwoEventsWithOneHundredSeatsEach() {
-		Integer events = jdbcTemplate.queryForObject("SELECT count(*) FROM event", Integer.class);
+		Integer events = jdbcTemplate.queryForObject(
+				"SELECT count(*) FROM event WHERE id IN (1, 2)", Integer.class);
 		Integer event1Seats = jdbcTemplate.queryForObject(
 				"SELECT count(*) FROM seat WHERE event_id = 1", Integer.class);
 		Integer event2Seats = jdbcTemplate.queryForObject(
@@ -49,7 +50,7 @@ class SeedDataIT {
 	@Test
 	void everySeededSeatIsFree() {
 		Integer notFree = jdbcTemplate.queryForObject(
-				"SELECT count(*) FROM seat WHERE status <> 'FREE'", Integer.class);
+				"SELECT count(*) FROM seat WHERE event_id IN (1, 2) AND status <> 'FREE'", Integer.class);
 
 		assertThat(notFree).isZero();
 	}

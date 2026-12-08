@@ -15,6 +15,7 @@ import org.springframework.http.MediaType;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.test.web.servlet.assertj.MockMvcTester;
 import org.springframework.test.web.servlet.assertj.MvcTestResult;
+import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
 /**
@@ -54,6 +55,17 @@ class EventSeatsApiIT {
 		assertThat(result).bodyJson().extractingPath("$.seats").asArray().hasSize(100);
 		assertThat(result).bodyJson().extractingPath("$.seats[*].availability").asArray()
 				.containsOnly("AVAILABLE");
+	}
+
+	@Test
+	@Transactional(propagation = Propagation.NOT_SUPPORTED)
+	void servesSeatsOutsideTestTransaction() {
+		// Runs like production: no test transaction, so the service opens and closes its own
+		// read-only one, and touching a lazy association during JSON serialisation fails here.
+		MvcTestResult result = mvc.get().uri("/api/events/{eventId}/seats", 1).exchange();
+
+		assertThat(result).hasStatusOk();
+		assertThat(result).bodyJson().extractingPath("$.seats").asArray().hasSize(100);
 	}
 
 	@Test
@@ -126,7 +138,8 @@ class EventSeatsApiIT {
 	void nonNumericEventIdIsBadRequest() {
 		MvcTestResult result = mvc.get().uri("/api/events/abc/seats").exchange();
 
-		assertThat(result).hasStatus(HttpStatus.BAD_REQUEST);
+		assertThat(result).hasStatus(HttpStatus.BAD_REQUEST)
+				.hasContentTypeCompatibleWith(MediaType.APPLICATION_PROBLEM_JSON);
 	}
 
 	private Integer seatId(long eventId, String sector, int row, int number) {
